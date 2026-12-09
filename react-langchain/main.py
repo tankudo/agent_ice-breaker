@@ -21,12 +21,10 @@ def get_lext_length(text:str) -> int:
 def add_numbers(expression: str) -> int:
     """Add numbers like '3 + 2' or '5 + 10'"""
     try:
-        # Clean the input and evaluate
-        clean_expr = expression.strip().strip("'\"")
-        result = eval(clean_expr)
-        return int(result)
-    except Exception as e:
-        return f"Error: {e}"
+        parts = expression.strip().strip("'\"").split("+")
+        return sum(int(p.strip()) for p in parts)
+    except ValueError:
+        return "Error: expected numbers separated by '+'"
 
 def run_agent_loop(agent, tools_map, question, max_steps=5):
     intermediate_steps = []
